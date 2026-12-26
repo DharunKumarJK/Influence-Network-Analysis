@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Influence Network Analysis</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav class="topbar"><div class="brand"><span class="brand-mark">INA</span><div><b>Influence Network Analysis</b><small>YouTube Creator Intelligence Platform</small></div></div><span class="status">● LOCAL ANALYTICS</span></nav>
+<main class="hero-wrap">
+<section class="hero"><div class="eyebrow">SOCIAL NETWORK INTELLIGENCE</div><h1>Understand how <span>influence</span><br>moves across YouTube.</h1><p>Explore creator relationships, engagement patterns, influencer rankings, audience sentiment and content reach using network analysis and machine learning.</p>
+<div class="hero-actions"><a class="button primary" href="{{ url_for('dashboard') }}">Explore sample dashboard ↗</a><a class="button secondary" href="#upload">Upload your dataset</a></div>
+<div class="feature-strip"><div><b>01</b><span>Network construction</span></div><div><b>02</b><span>Influencer ranking</span></div><div><b>03</b><span>Sentiment insights</span></div><div><b>04</b><span>ML evaluation</span></div></div></section>
+<section class="upload-card" id="upload"><div class="card-kicker">START YOUR ANALYSIS</div><h2>Upload YouTube data</h2><p>Upload a CSV containing creator, video and engagement information. A sample dataset is included so you can explore the application immediately.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endwith %}
+<form action="/" method="POST" enctype="multipart/form-data"><label class="file-label" for="dataset"><span class="file-icon">＋</span><b>Choose CSV dataset</b><small>CSV format · Use the required columns listed below</small></label><input id="dataset" name="dataset" type="file" accept=".csv" required><button class="button primary full" type="submit">Upload & analyse dataset →</button></form>
+<a class="sample-link" href="{{ url_for('dashboard') }}">Or continue with built-in sample data →</a><div class="schema"><b>Required CSV columns</b><code>creator, video_title, views, likes, comments, shares, subscribers</code><small>Optional: comment_text, collaborated_with</small></div></section></main>
+<footer>Influence Network Analysis · Academic prototype · Results depend on the quality and coverage of uploaded data.</footer></body></html>
